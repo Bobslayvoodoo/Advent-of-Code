@@ -1,19 +1,29 @@
-# atrocious run time but not unreasonable :)
-# should either cache the find N results or make it use a sort of binary search method or both
-
-
+# ok run time hooray
+# could make it use a sort of binary search method to find N
+n_cache = {}
 def find_N_from_pos(seed,pos):
     seed_length = len(seed)
     if pos <= seed_length:
         return 0
+    
+    for interval,answer in n_cache.items():
+        if interval[0] <= pos <= interval[1]:
+            return answer
+    
+    
     target = pos - seed_length
-
     current_n = 1
     length = 0
     while length < target:
         length = ((current_n**2)+current_n)/2
         current_n += 1
-    return current_n-1
+    current_n -= 1
+    
+    
+    n_start = get_n_start_pos(seed,current_n)
+    n_end = n_start + current_n - 1
+    n_cache[(n_start,n_end)] = current_n
+    return current_n
 
 def get_n_start_pos(seed,n):
     return (((((n**2)+n)/2) + len(seed)) - n) + 1
@@ -45,10 +55,3 @@ for end_pos in range(start,start+length):
     
 print("".join(answer_list))
     
-    
-    
-    
-
-
-
-
